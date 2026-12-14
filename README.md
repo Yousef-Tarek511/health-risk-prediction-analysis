@@ -134,7 +134,6 @@ python app/gui_app.py
 
 ---
 
-
 ## 📚 Key References
 - **WHO (2000).** *Obesity: Preventing and Managing the Global Epidemic* (WHO Technical Report Series 894) & WHO CVD Fact Sheet.
 - **D'Agostino et al. (2008).** *General Cardiovascular Risk Profile for Use in Primary Care: The Framingham Heart Study.* Circulation, 117(6), 743–753.
