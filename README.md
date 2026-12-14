@@ -134,17 +134,6 @@ python app/gui_app.py
 
 ---
 
-## 👥 Team Members & Roles
-
-| Student ID | Full Name | Assigned Role | Primary Deliverable |
-| :---: | :--- | :--- | :--- |
-| `931240179` | يوسف طارق السيد سليمان | Data Acquisition & Cleaning | `01_data_wrangling.ipynb` |
-| `931260050` | عبدالرحمن محمد محمد لبيب | Exploratory Data Analysis & Visualization | `02_eda.ipynb` |
-| `931260199` | عبدالرحمن خالد فايز | Feature Engineering & Selection | `03_feature_engineering.ipynb` |
-| `931251010` | عبدالرحمن محمود حمدي | Probability & Hypothesis Testing | `04_probability_hypothesis.ipynb` |
-| `931260087` | زياد محمد صفوت | PCA & Insight Visualization | `05_pca_and_modeling.ipynb` |
-
----
 
 ## 📚 Key References
 - **WHO (2000).** *Obesity: Preventing and Managing the Global Epidemic* (WHO Technical Report Series 894) & WHO CVD Fact Sheet.
