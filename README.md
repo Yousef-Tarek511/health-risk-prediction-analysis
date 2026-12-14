@@ -1,95 +1,157 @@
-# 🫀 Cardiovascular Disease — Exploratory Data Analysis & Risk Profiling
+# 🫀 Health Risk Prediction — Cardiovascular Disease Data Analysis
 
-![Python](https://img.shields.io/badge/Python-3.10%2B-blue?logo=python&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
 ![Pandas](https://img.shields.io/badge/Pandas-Data%20Wrangling-150458?logo=pandas&logoColor=white)
 ![NumPy](https://img.shields.io/badge/NumPy-Numerical%20Computing-013243?logo=numpy&logoColor=white)
-![Matplotlib](https://img.shields.io/badge/Matplotlib-Visualization-11557C)
-![Seaborn](https://img.shields.io/badge/Seaborn-Statistical%20Plots-4C72B0)
-![Dataset](https://img.shields.io/badge/Cleaned%20Records-68%2C574%20Rows-brightgreen)
+![SciPy](https://img.shields.io/badge/SciPy-Hypothesis%20Testing-8CAAE6?logo=scipy&logoColor=white)
+![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-PCA%20%26%20RF-F7931E?logo=scikitlearn&logoColor=white)
+![Tkinter](https://img.shields.io/badge/Bonus%20GUI-Tkinter%20Desktop%20App-0891B2)
+![Dataset](https://img.shields.io/badge/Cleaned%20Cohort-68%2C574%20Patients-2ECC71)
 
-A comprehensive Data Analysis and Statistical Exploration project developed for the **Data Analysis Course** at **Helwan National University — Faculty of Computers and Information Technology (Fall 2026/2027)**.
-
----
-
-## 📌 Project Overview
-
-Cardiovascular diseases (CVDs) remain the leading cause of mortality globally, making early risk stratification from routine clinical and lifestyle records critical. This project executes an end-to-end **Data Analysis & Feature Engineering workflow** on ~70,000 patient medical records—covering outlier filtering, physiological validation, univariate and bivariate statistical analysis, clinical domain feature engineering, multicollinearity diagnostics, and predictive baseline preparation.
+An end-to-end **Data Analysis, Statistical Validation, Dimensionality Reduction (PCA), and Interactive Risk Assessment** project developed for **CS307 — Data Analysis and Algorithms (Fall 2025)** at **Helwan National University (HNU), Faculty of Computer Science & Information Technology** *(Project Idea #4: Health Risk Prediction)*.
 
 ---
 
-## 📊 Dataset & Data Cleaning Pipeline
+## 📌 Executive Overview
 
-The raw clinical dataset (~70,000 patient records) underwent rigorous domain-driven cleaning to remove physiologically impossible blood pressure readings (e.g., negative values or diastolic pressure exceeding systolic pressure) and extreme anthropometric anomalies, yielding **`cleaned_data.csv` (`68,574 rows × 12 columns`)**.
+Cardiovascular diseases (CVDs) are the leading cause of global mortality (~17.9M deaths/year). Using `70,000` routine clinical examination records (`data/cardio_train.csv`), this project executes a reproducible five-notebook workflow—from clinical outlier auditing to formal statistical hypothesis testing and full-rank Principal Component Analysis—culminating in an offline **Tkinter Desktop GUI** for real-time cardiovascular risk estimation.
 
-### Cleaned Dataset Schema (`cleaned_data.csv`)
-| Category | Feature | Data Type | Description & Clinical Unit |
-| :--- | :--- | :---: | :--- |
-| **Demographics** | `age_years` | `int / float` | Patient age converted from days to years |
-| **Demographics** | `gender` | `categorical` | Biological sex (`1`: Women, `2`: Men) |
-| **Anthropometrics** | `height` | `int` | Standing height in centimeters (`cm`) |
-| **Anthropometrics** | `weight` | `float` | Body weight in kilograms (`kg`) |
-| **Vital Signs** | `ap_hi` | `int` | Systolic blood pressure (`mmHg`) |
-| **Vital Signs** | `ap_lo` | `int` | Diastolic blood pressure (`mmHg`) |
-| **Biomarkers** | `cholesterol` | `ordinal` | Total cholesterol level (`1`: Normal, `2`: Above Normal, `3`: Well Above Normal) |
-| **Biomarkers** | `gluc` | `ordinal` | Blood glucose level (`1`: Normal, `2`: Above Normal, `3`: Well Above Normal) |
-| **Lifestyle** | `smoke` | `binary` | Smoking status (`0`: Non-smoker, `1`: Smoker) |
-| **Lifestyle** | `alco` | `binary` | Alcohol intake (`0`: No, `1`: Yes) |
-| **Lifestyle** | `active` | `binary` | Regular physical activity (`0`: Inactive, `1`: Active) |
-| **Target Variable** | `cardio` | `binary` | Presence of cardiovascular disease (`0`: Healthy, `1`: CVD Risk) |
+### Key Analytical Highlights
+| Analytical Dimension | Key Result |
+| :--- | :--- |
+| **Cleaned Cohort** | **`68,574` validated adult records** (ages `30–65`) after removing `24` duplicates & `1,402` impossible clinical outliers (`2.00%`) |
+| **Class Balance** | Nearly even split: **`34,644` Healthy (`50.5%`)** vs. **`33,930` At-Risk (`49.5%`)** |
+| **Strongest Linear Drivers** | Systolic BP (`r = 0.43`, `+14.29 mmHg` shift), Diastolic BP (`r = 0.34`), Age (`r = 0.24`), Cholesterol (`r = 0.22`), Weight (`r = 0.18`) |
+| **Peak Compound Risk** | **Obese BMI + Well Above Cholesterol → `80.7%`** CVD probability (Cholesterol `RR = 1.75`; Obese BMI `RR = 1.57` vs. Normal) |
+| **Statistical Validation** | All 5 continuous clinical metrics reject $H_0$ in Welch's *t*-tests (`p < 1e-300`); all 7 categorical factors reject independence in Chi-Square (`p < 0.05`) |
+| **Smoking Paradox Verified** | Unadjusted `P(Cardio=1 | Smoker) = 46.84%` vs. `49.73%` is explained by demographic confounding (smokers are younger `52.25 vs. 53.39` yrs, `86.86%` male, lower mean BMI) |
+| **Full-Rank PCA (9 Features)** | 6 components retain **`83.82%`** variance; `PC1` (`24.0%` cardiometabolic load) separates Healthy (`-0.648`) vs. At-Risk (`+0.662`) centroids by **`+1.31`** units |
+| **Bonus Desktop GUI Model** | Regularized Random Forest (`73.3%` Holdout Accuracy, `76.0%` Precision, `0.714` F1) powering offline inference in `app/gui_app.py` |
 
 ---
 
-## 🔍 Exploratory Data Analysis (EDA) & Key Findings
+## 🗺️ End-to-End Analytical Workflow
 
-The EDA phase (`02_EDA.ipynb`) examined class balance, continuous physiological distributions, and conditional disease probabilities $P(\text{cardio}=1 \mid X)$ across clinical and behavioral cohorts.
-
-### Physiological Metrics Comparison (`Healthy` vs. `CVD Risk`)
-| Metric | Healthy (`0`) — Mean | Healthy (`0`) — Median | CVD Risk (`1`) — Mean | CVD Risk (`1`) — Median | Key Statistical Takeaway |
-| :--- | :---: | :---: | :---: | :---: | :--- |
-| **Age (`age_years`)** | `51.69` | `52.0` | `54.93` | `56.0` | CVD risk rises noticeably after age 55 (`r = 0.24`) |
-| **Systolic BP (`ap_hi`)** | `119.61` | `120.0` | `133.89` | `130.0` | Strongest single numerical differentiator (`+14.28 mmHg` mean shift) |
-| **Diastolic BP (`ap_lo`)** | `78.13` | `80.0` | `84.55` | `80.0` | Elevated mean diastolic pressure in CVD-positive cohort |
-| **Weight (`weight`)** | `71.58` | `70.0` | `76.72` | `75.0` | Higher body mass correlates positively with CVD prevalence |
-| **Height (`height`)** | `164.51` | `165.0` | `164.32` | `165.0` | Virtually identical across classes; informative primarily via BMI |
-
-### Core Analytical Insights
-- **Balanced Target Distribution:** After cleaning, the target variable `cardio` remains evenly balanced between healthy individuals (`0`) and CVD-positive cases (`1`), eliminating class-imbalance distortion in downstream statistical tests and modeling.
-- **Primary Clinical Drivers:** Systolic blood pressure (`ap_hi`), age (`age_years`, `r = 0.24`), and elevated cholesterol (`cholesterol`, `r = 0.22`) exhibit the strongest positive associations with cardiovascular risk.
-- **Compounding Biomarker Risk:** Patients with `cholesterol = 3` (Well Above Normal) or elevated glucose (`gluc > 1`) show substantially higher conditional probability of CVD compared to baseline cohorts.
+![End-to-End Data Analysis Workflow](docs/workflow_flowchart.png)
 
 ---
 
-## 🛠️ Domain Feature Engineering & Diagnostics
+## 📓 Pipeline Breakdown (Notebooks 01–05)
 
-In `03_Feature_Engineering.ipynb`, raw clinical measurements were transformed into medically grounded indicators and exported to `engineered_data.csv`:
-
-1. **Body Mass Index (`bmi` & `bmi_category`):** Computed $\text{BMI} = \frac{\text{weight}}{(\text{height}/100)^2}$ and stratified patients into standard WHO weight categories (Underweight, Normal, Overweight, Obese).
-2. **Hemodynamic Indicators (`pulse_pressure` & `map`):**
-   - `pulse_pressure = ap_hi - ap_lo` to capture arterial stiffness.
-   - `map = ap_lo + (ap_hi - ap_lo) / 3` (Mean Arterial Pressure) to measure average perfusion pressure across a cardiac cycle.
-3. **AHA Blood Pressure Staging (`bp_category`):** Classified patients into clinical hypertension stages (`0`: Normal, `1`: Elevated, `2`: Stage 1 Hypertension, `3`: Stage 2 Hypertension) using ordered threshold logic.
-4. **Interaction & Composite Risk Scoring (`age_x_ap_hi` & `clinical_risk_score`):** Captured the compounding effect of aging with elevated systolic pressure alongside an additive multi-factor risk index across cholesterol, glucose, smoking, hypertension, and obesity.
-5. **Skewness & Multicollinearity Audit:**
-   - Evaluated feature skewness prior to transformation, applying log-transformation (`bmi_log`) to correct right-skewness in raw BMI (`skew = 1.832`) while preserving naturally well-behaved distributions (`map` `skew = 0.541`).
-   - Flagged high collinearity pairs (`|r| > 0.85`, such as `ap_hi` ↔ `map` at `0.91` and `bmi` ↔ `weight` at `0.86`) to guide feature selection before modeling.
+| Stage | Notebook | Core Methods & Key Outputs |
+| :---: | :--- | :--- |
+| **01** | [`notebooks/01_data_wrangling.ipynb`](notebooks/01_data_wrangling.ipynb) | Verifies `0` missing values & valid categorical domains; drops `id` and `24` duplicates; converts `age` (days → `age_years`); filters `1,402` physiologically impossible BP/height/weight outliers → exports `data/cleaned_data.csv` (`68,574 × 12`). |
+| **02** | [`notebooks/02_eda.ipynb`](notebooks/02_eda.ipynb) | Target balance bar chart, univariate histograms + KDE curves, Healthy vs. At-Risk boxplots, categorical CVD prevalence grids, systolic BP-by-age trajectory, and lower-triangle Pearson correlation matrix. |
+| **03** | [`notebooks/03_feature_engineering.ipynb`](notebooks/03_feature_engineering.ipynb) | Engineers `bmi`, WHO `bmi_category` bins (`Underweight` → `Obese`), `pulse_pressure` (`ap_hi - ap_lo`), and `age_group`; applies ordinal encoding, `StandardScaler`, **ANOVA F-Test** (Filter) + **Lasso L1** (Embedded) → exports `data/featured_data.csv` (`68,574 × 18`). |
+| **04** | [`notebooks/04_probability_hypothesis.ipynb`](notebooks/04_probability_hypothesis.ipynb) | Computes `P(Cardio=1 | X)` and Relative Risk against clinically healthy baselines, verifies smoking confounding, plots BMI × Cholesterol compound risk heatmap, fits theoretical Normal PDFs (`bmi`, `ap_hi`), and runs **Welch's *t*-tests** & **Chi-Square + Cramér's V**. |
+| **05** | [`notebooks/05_pca_and_modeling.ipynb`](notebooks/05_pca_and_modeling.ipynb) | Runs **full-rank 9-feature PCA** (excluding linearly dependent `pulse_pressure` to avoid `PC10 = 0%`), plots Scree/Loadings & 2D Healthy vs. At-Risk cluster centroids, validates the Bonus GUI Random Forest classifier, and serializes `models/health_risk_model.pkl`. |
 
 ---
 
-## 📁 Repository Structure & Visual Artifacts
+## 📈 Visual Highlights
+
+<p align="center">
+  <img src="docs/joint_compound_risk_matrix.png" width="48%" alt="Compound Risk Matrix" />
+  <img src="docs/pca_clusters.png" width="48%" alt="2D PCA Cluster Projection" />
+</p>
+
+<p align="center">
+  <img src="docs/pca_variance_loadings.png" width="96%" alt="PCA Variance and Feature Loadings" />
+</p>
+
+---
+
+## 🖥️ Bonus Desktop GUI Application (`app/gui_app.py`)
+
+To earn the **Bonus GUI** requirement with genuine real-time risk estimation, `app/gui_app.py` provides a clean, offline **Tkinter** desktop application powered by `models/health_risk_model.pkl`:
+- **Instant Clinical Calculations:** Automatically computes and displays **BMI**, **WHO BMI Category**, and **Pulse Pressure (`mmHg`)** from patient inputs.
+- **Clinical Input Validation:** Enforces realistic adult ranges and verifies `Systolic BP (ap_hi) > Diastolic BP (ap_lo)`.
+- **Offline Reliability:** Loads the pre-trained `RandomForestClassifier` immediately (with automatic fallback training from `data/cardio_train.csv` if the `.pkl` file is missing).
+- **Color-Coded Risk Output:** Clear Low-Risk (green) vs. High-Risk (red) percentage probability display, with cohort age-range notice (`30–65` years; educational use only).
+
+---
+
+## 📁 Repository Structure
 
 ```text
+Data Analysis/
+├── app/
+│   └── gui_app.py                                    # Bonus Tkinter Desktop Risk Predictor
 ├── data/
-│   ├── cleaned_data.csv                  # Cleaned clinical dataset (68,574 × 12)
-│   └── engineered_data.csv               # Enriched dataset with domain features
+│   ├── cardio_train.csv                              # Raw dataset (70,000 × 13, semicolon-delimited)
+│   ├── cleaned_data.csv                              # Cleaned dataset (68,574 × 12)
+│   └── featured_data.csv                             # Engineered dataset (68,574 × 18)
 ├── docs/
-│   ├── target_distribution.png           # Class balance bar chart (cardio 0 vs. 1)
-│   ├── continuous_metrics_boxplots.png   # Physiological distributions across classes
-│   ├── categorical_risk_factors.png      # Conditional CVD risk by clinical/lifestyle factors
-│   ├── engineered_features_dist.png      # Histograms & skewness checks for new features
-│   └── feature_correlation_heatmap.png   # Full Pearson correlation matrix
+│   ├── workflow_flowchart.png                        # End-to-end analytical workflow diagram
+│   ├── target_distribution.png                       # Class balance bar chart
+│   ├── univariate_distributions.png                  # Continuous feature histograms & KDEs
+│   ├── continuous_metrics_boxplots.png               # Healthy vs. At-Risk boxplots
+│   ├── categorical_prevalence.png                    # CVD prevalence across categorical factors
+│   ├── bp_age_trajectory.png                         # Systolic BP progression across age
+│   ├── correlation_matrix.png                        # Lower-triangle Pearson correlation heatmap
+│   ├── validation_of_engineered_features.png         # BMI categories & Pulse Pressure validation
+│   ├── feature_selection.png                         # ANOVA F-Score & Lasso L1 ranking
+│   ├── joint_compound_risk_matrix.png                # P(Cardio=1 | BMI, Cholesterol) heatmap
+│   ├── probability_distributions.png                 # Empirical vs. Normal PDF distribution fit
+│   ├── pca_variance_loadings.png                     # PCA Scree plot & PC1/PC2 loadings heatmap
+│   ├── pca_clusters.png                              # 2D PCA Healthy vs. At-Risk cluster projection
+│   └── model_evaluation.png                          # Holdout Confusion Matrix & Gini Importance
+├── models/
+│   └── health_risk_model.pkl                         # Serialized Random Forest model for GUI
 ├── notebooks/
-│   ├── 01_Data_Cleaning.ipynb            # Anomaly filtering & physiological validation
-│   ├── 02_EDA.ipynb                      # Univariate, bivariate & cohort risk analysis
-│   ├── 03_Feature_Engineering.ipynb      # Clinical indices, transformations & collinearity
-│   └── 04_Preprocessing_and_Modeling.ipynb # Feature selection & baseline classification
+│   ├── 01_data_wrangling.ipynb                       # Stage 1: Cleaning & outlier audit
+│   ├── 02_eda.ipynb                                  # Stage 2: Univariate & multivariate EDA
+│   ├── 03_feature_engineering.ipynb                  # Stage 3: Feature creation & ANOVA/Lasso selection
+│   ├── 04_probability_hypothesis.ipynb               # Stage 4: Probabilities, distributions & tests
+│   └── 05_pca_and_modeling.ipynb                     # Stage 5: Full-rank PCA & GUI model export
+├── CS307_Health_Risk_Prediction_Report.docx          # Editable 15-page academic project report
+├── CS307_Health_Risk_Prediction_Report.pdf           # Print-ready PDF project report
+├── CS307-Group-Project-Cover-Sheets-(HNU---Fall2025).pdf
+├── Final_Project_Ideas_Detailed.pdf
 └── README.md
+```
+
+---
+
+## 🚀 Quickstart & Usage
+
+### 1. Install Dependencies
+```bash
+pip install numpy pandas matplotlib seaborn scipy scikit-learn joblib jupyter
+```
+
+### 2. Run the Analysis Notebooks (Optional — All Outputs Pre-Executed)
+Launch Jupyter and execute notebooks `01` through `05` sequentially inside `notebooks/`:
+```bash
+jupyter notebook notebooks/
+```
+
+### 3. Launch the Bonus Desktop GUI
+From the project root directory:
+```bash
+python app/gui_app.py
+```
+
+---
+
+## 👥 Team Members & Roles
+
+| Student ID | Full Name | Assigned Role | Primary Deliverable |
+| :---: | :--- | :--- | :--- |
+| `931240179` | يوسف طارق السيد سليمان | Data Acquisition & Cleaning | `01_data_wrangling.ipynb` |
+| `931260050` | عبدالرحمن محمد محمد لبيب | Exploratory Data Analysis & Visualization | `02_eda.ipynb` |
+| `931260199` | عبدالرحمن خالد فايز | Feature Engineering & Selection | `03_feature_engineering.ipynb` |
+| `931251010` | عبدالرحمن محمود حمدي | Probability & Hypothesis Testing | `04_probability_hypothesis.ipynb` |
+| `931260087` | زياد محمد صفوت | PCA & Insight Visualization | `05_pca_and_modeling.ipynb` |
+
+---
+
+## 📚 Key References
+- **WHO (2000).** *Obesity: Preventing and Managing the Global Epidemic* (WHO Technical Report Series 894) & WHO CVD Fact Sheet.
+- **D'Agostino et al. (2008).** *General Cardiovascular Risk Profile for Use in Primary Care: The Framingham Heart Study.* Circulation, 117(6), 743–753.
+- **Franklin et al. (1999).** *Is Pulse Pressure Useful in Predicting Risk for Coronary Heart Disease?* Circulation, 100(4), 354–360.
+- **Tibshirani (1996).** *Regression Shrinkage and Selection via the Lasso.* JRSS-B, 58(1), 267–288.
+- **Welch (1947).** *The Generalization of 'Student's' Problem when Several Different Population Variances are Involved.* Biometrika, 34(1–2), 28–35.
+- **Jolliffe & Cadima (2016).** *Principal Component Analysis: A Review and Recent Developments.* Phil. Trans. R. Soc. A, 374(2065).
+- **Breiman (2001).** *Random Forests.* Machine Learning, 45(1), 5–32.
+- **Ulianova (2019).** *Cardiovascular Disease Dataset (`cardio_train.csv`).* Kaggle.
