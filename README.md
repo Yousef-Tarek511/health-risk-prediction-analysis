@@ -104,10 +104,6 @@ Data Analysis/
 │   ├── 03_feature_engineering.ipynb                  # Stage 3: Feature creation & ANOVA/Lasso selection
 │   ├── 04_probability_hypothesis.ipynb               # Stage 4: Probabilities, distributions & tests
 │   └── 05_pca_and_modeling.ipynb                     # Stage 5: Full-rank PCA & GUI model export
-├── CS307_Health_Risk_Prediction_Report.docx          # Editable 15-page academic project report
-├── CS307_Health_Risk_Prediction_Report.pdf           # Print-ready PDF project report
-├── CS307-Group-Project-Cover-Sheets-(HNU---Fall2025).pdf
-├── Final_Project_Ideas_Detailed.pdf
 └── README.md
 ```
 
